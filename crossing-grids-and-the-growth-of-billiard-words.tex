@@ -1,0 +1,596 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\II}[1]{\cite[#1]{partII}}
+
+\begin{document}
+
+\title[Crossing grids and billiard words]{Crossing grids and the growth of billiard words}
+
+\author{Joshua Paik}
+\address{Independent researcher.}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and
+Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia (BRAG
+Research Partnership).}
+
+\date{15 December 2026}
+
+\begin{abstract}
+We study the number $p(n)$ of words of length $n$ in the labelled sides of a triangle that are realized by
+billiard trajectories avoiding the vertices. Whether $p(n)$ is bounded by a polynomial for every triangle is
+open. We prove that polynomial growth is equivalent to a bound on the average size of the complete crossing grids
+in a sequence of bipartite graphs built from the generalized diagonals. Each graph is the intersection graph of
+two families of segments in a plane of oriented lines, and the equivalence follows from a theorem of Fox and
+Pach. The grid bound remains to be established for arbitrary triangles. We also obtain
+$\log p(n)\le\bigl(\tfrac{4\sqrt2}{3}+o(1)\bigr)(\log n)^{3/2}/\sqrt{\log\log n}$ with an explicit second-order
+term, uniformly on compact families of triangles. The constant drops to $\tfrac43$ under a counting hypothesis
+on pairs of connectors on opposite sides whose directions are exceptionally close.
+\end{abstract}
+
+\subjclass[2020]{Primary 37C83; Secondary 37B10, 05C62}
+\keywords{Triangular billiards, word complexity, generalized diagonals, intersection graphs}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Fix a nondegenerate triangle with labelled sides. A billiard trajectory that avoids the vertices hits a sequence
+of sides, and each block of $n$ consecutive hits is a word of length $n$. Let $p(n)$ be the number of different
+words of length $n$ obtained in this way. It is not known whether for every triangle there are $A,D<\infty$ with
+$p(n)\le An^D$ for all $n$. Scheglov~\cite{Sch} proves weakly exponential upper bounds for almost every triangle,
+Mamsurova~\cite{Mam} treats further families including explicit examples, and Krueger, Nogueira and
+Troubetzkoy~\cite{KNT} give polynomial growth exponents along subsequences for a topologically typical set of
+triangles. The companion paper~\cite{partII}, \emph{Counting trajectories in triangular billiards by angular
+scales}, proves $\log p(n)\ll(\log n)^{3/2}/\sqrt{\log\log n}$ uniformly on compact families of triangles. After
+exponentiation, this upper bound for $p(n)$ exceeds every fixed power of $n$.
+
+Words are counted through generalized diagonals, following Cassaigne, Hubert and Troubetzkoy~\cite{CHT}. An
+oriented \emph{diagonal} is a trajectory from a corner to a corner, with no corner between and no travel along a
+side. Its \emph{order} is the number of its reflections in open sides. Let $P_t$ be the number of oriented
+diagonals of order at most $t$. In each of the three corners, mark the two boundary directions and the directions
+of all diagonals of order at most $t$ that start there. The resulting three lists $E_t$ have altogether
+\[
+G_t=3+P_t
+\]
+open gaps. Every gap prescribes the first $t+1$ open crossings after unfolding the reflected triangles, because a
+change in one of these exits would require hitting a vertex after at most $t$ regular crossings. Conversely the
+prescribed crossings at a given corner specify one interval of directions, since crossing each developed edge
+imposes two linear sign conditions on the outgoing ray. The language identity \II{Lemma~3} reads
+\[
+p(n+1)-p(n)=G_{n-1}.
+\]
+In particular, polynomial growth of $G_t$ and polynomial growth of $p(n)$ are equivalent.
+
+\subsection*{Results}
+We prove that polynomial growth of $p(n)$ is equivalent to a bound on complete crossing grids, and we give the
+upper bound of~\cite{partII} with its leading constant and a second-order term.
+
+The first result is an exact test for polynomial growth. A diagonal of order a little more than $t$ determines a
+gap of $E_t$ at its initial corner and a gap of $E_t$ at its final corner, read backwards. The two gaps share a
+long block of crossings. We fix such a block and look at the plane of oriented lines that realize it. In this
+plane the initial gaps become one family of disjoint segments, the final gaps become a second family, and a
+diagonal is a point where a segment of the first family crosses one of the second. A \emph{grid} of size $h$ is
+a set of $h$ segments of each family with all $h^2$ crossings present. Theorem~\ref{thm:grid} says that $p(n)$
+grows polynomially if and only if, on a geometric sequence of scales $t$, the largest grid through a segment has
+bounded size on a logarithmic average. The passage from grids to the number of crossings is a theorem of Fox and
+Pach~\cite{FP}. We do not prove the grid bound for arbitrary triangles, and the polynomial question remains open.
+
+The second result is a precise form of the upper bound of~\cite{partII}. Theorem~\ref{thm:endpoint} gives
+\[
+\log p(n)\le\frac{4\sqrt d}{3}\cdot\frac{(\log n)^{3/2}}{\sqrt{\log\log n-\log\log\log n-c}}+O(1),
+\]
+where $n^d$ times a fixed power of $\log n$ bounds the number of occupied dyadic scales of angles; $d=2$ is
+available for triangles. The proof
+uses two refinements of the angular count of~\cite{partII}, Propositions~\ref{prop:small}
+and~\ref{prop:detecting}. The constant becomes $2\sqrt{2d}/3$ under an additional counting hypothesis
+(Corollary~\ref{cor:restricted}). Section~\ref{sec:parallel} shows that this hypothesis is needed only for pairs
+of connectors on opposite sides of a diagonal whose two angles agree to within a factor
+$1\pm\exp(-(\log n)^q)$ (Corollary~\ref{cor:close}). All of these bounds are superpolynomial.
+
+A reference such as \II{Lemma~8} means Lemma~8 of the companion paper. Its numbered displays are cited as
+\II{(1)}, \II{(4)} and \II{(5)}.
+
+\section{A criterion using complete grids}\label{sec:grid}
+
+We build, for each $t$, a bipartite graph from the diagonals of order between $t$ and $t+2b$, where $b$ is about
+$t/8$. Shifting the two ends of a diagonal against each other lets every such diagonal be compared
+on a common block of crossings.
+
+For $t\ge8$ write $b=\lfloor t/8\rfloor$ and $l=t-2b$. Make two sets of vertices, left and right, each
+consisting of $2b$ indexed copies of every gap of $E_t$. For every oriented diagonal of order $t+q$ with
+$1\le q<2b$, join copy $i$ of its initial gap to copy $j$ of its reverse gap whenever $i-j=q$. Denote the
+resulting graph by $\cG_t$. A \emph{grid of size $h$} consists of $h$ left and $h$ right vertices with all $h^2$
+intersections present. Put
+\[
+k_t(v)=\max\{h:v\text{ belongs to a grid of size }h\},\qquad K_t=\frac1{4bG_t}\sum_{v\in\cG_t}k_t(v),
+\]
+using zero for isolated vertices. Since $\cG_t$ has $4bG_t$ vertices, $K_t$ is the average of $k_t$. The
+construction below computes the grids from the ray itineraries of $t+1$ letters alone, without first constructing
+the longer diagonals.
+
+\begin{theorem}\label{thm:grid}
+The graph $\cG_t$ is a simple intersection graph of straight segments in the plane, with disjoint segments
+within each part. There is an absolute constant $C$ such that
+\begin{equation}\label{eq:ratios}
+\frac{G_{t+b}}{G_t}-1\le CK_t,\qquad K_t\le\frac{G_{t+2b}}{G_t}-1.
+\end{equation}
+Set $t_0=8$ and $t_{j+1}=t_j+\lfloor t_j/8\rfloor$. The following conditions are equivalent.
+\begin{enumerate}
+\item There exist $A,D<\infty$ with $p(n)\le An^D$ for every $n$.
+\item The scale averages satisfy
+\[
+\sup_{J\ge1}\frac1J\sum_{j=0}^{J-1}\log(1+K_{t_j})<\infty.
+\]
+\end{enumerate}
+\end{theorem}
+
+In particular it would suffice to bound the \emph{average} grid size uniformly, even if individual grids were
+arbitrarily large. This stronger sufficient condition is equivalent to $G_{t+b}\ll G_t$ for every large $t$, by
+using~\eqref{eq:ratios} twice for the reverse implication. The theorem itself permits occasional failures of that
+doubling estimate, and it makes no assumption excluding repeated or periodic words.
+
+\subsection{The geometry of a common word}\label{sec:common}
+For a left gap let $U$ be its first $t$ letters. For a right gap let $V$ be its first $t$ letters read in reverse,
+so that it records the final $t$ crossings of a trajectory directed from left to right. Give left copy $i$ the
+word $U[i+1,i+l]$ and right copy $j$ the word $V[j+1,j+l]$, using inclusive indices. On a diagonal of order
+$t+i-j$ these two words coincide: if the diagonal has crossings $c_1,\dots,c_{t+q}$, then $U[k]=c_k$ and
+$V[k]=c_{q+k}$, so for $i=q+j$ both words are $c_{i+1},\dots,c_{i+l}$. Different central words can therefore be
+studied in separate copies of the plane.
+
+Fix one central word. Place the triangle immediately before its first crossing in a fixed position and develop
+the central tiles. The entire left itinerary is placed uniquely by unfolding backwards for the initial $i$ edges
+and forwards for the remaining edges. Do the same for a right itinerary. Reflections in the labelled sides
+determine all these placements, even if developed triangles overlap. On the left impose one additional regular
+exit after $U$, and on the right one additional regular entry before $V$, using the extra letter specified by the
+respective gap.
+
+Give an oriented line the equation $\alpha X+\beta Y+\gamma=0$ with tangent $(\beta,-\alpha)$. Direct the first
+central edge counterclockwise around its departing triangle, and normalize the linear form to have value $1$ on
+this edge vector. This is possible because the value before normalization is the scalar product of the tangent
+with an outward normal, and is strictly positive. The coefficients now lie in an affine plane. A transverse
+outward crossing of an edge requires opposite strict signs, in the prescribed order, at its endpoints. These
+conditions together suffice, since consecutive prescribed crossings enter and leave the same convex triangle in
+order. Passage through the initial or final corner adds a single linear equation. The first exit from an initial
+corner crosses the opposite side, so the ray starts inside its sector. The same argument applies at the final
+corner in reverse time. Thus each indexed gap gives a relatively open interval on a line in the coefficient
+plane, possibly unbounded. Its points are exactly the lines realizing that itinerary from the specified end.
+
+No two left intervals intersect. Starting at the first central crossing and following a given line backwards to
+its first singularity determines the number $i$ of prior regular crossings, the initial corner and the gap. The
+same uniqueness argument, run forwards, applies to the right intervals. The first singularity is taken in the
+sequence of developed tiles, so a vertex of an unrelated overlapping tile does not intervene.
+
+At an intersection of a left and a right interval the two lines give the same trajectory wherever both are
+regular, by uniqueness from the central crossing. Counting from that crossing inclusively, the left prescription
+requires $t+1-i$ regular crossings, and the right has precisely $t-j$ before reaching the final vertex. Hence
+$t+1-i\le t-j$, that is, $i>j$. This is why the extra regular crossing was imposed. The combined diagonal has
+exactly $t+i-j$ crossings. The initial and final corners lie strictly on opposite sides of the line of the first
+central edge. They determine a unique line in the physical plane, so each intersecting pair meets in exactly one
+point of the coefficient plane. Conversely every prescribed diagonal yields such an intersection, since in either
+orientation it has at least $t+1$ regular crossings.
+
+There are finitely many intervals and crossings. Shrink each interval to a compact nontrivial segment retaining
+all its crossings in the relative interior. Translate the arrangements for different central words apart. This
+proves the asserted representation, including simplicity. In particular a complete grid uses a single central
+word, and every choice of one initial and one final corner in that grid gives a diagonal in its development.
+Forgetting the indices can identify some of these diagonals.
+
+\subsection{From grids to edges}\label{sec:edges}
+
+\begin{lemma}\label{lem:edges}
+For a finite bipartite intersection graph of planar segments meeting pairwise in at most one point, the number
+$e$ of edges satisfies
+\[
+\tfrac12\sum_vk(v)\le e\le C_1\sum_vk(v)
+\]
+with an absolute constant $C_1$, where $k(v)$ is the largest grid size through $v$.
+\end{lemma}
+
+\begin{proof}
+The lower bound follows from $k(v)\le\deg v$. For the upper bound we use a theorem of Fox and Pach
+\cite[Theorem~1.5]{FP}: an intersection graph of $N$ curves in the plane, no two of which have more than one
+point in common, that contains no complete bipartite subgraph $K_{h,h}$ has at most $C_2hN$ edges, with an
+absolute constant $C_2$.
+
+For each dyadic integer $d\ge1$, consider the edges $vw$ with $d\le\min(k(v),k(w))<2d$. They are covered by two
+induced graphs. In the first take the left vertices with $d\le k<2d$ and the right vertices with $k\ge d$.
+Interchange the sides for the second. Neither contains $K_{2d,2d}$, by the definition of the smaller bucket. Thus
+their combined cost is at most $4C_2d\,\#\{v:k(v)\ge d\}$. Summing over $d$ counts each vertex with weight at
+most $8C_2k(v)$, because the dyadic $d\le k(v)$ sum to less than $2k(v)$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:grid}]
+Write $e_t$ for the number of intersections. Every diagonal of order $t+q$ has exactly $2b-q$ copies, giving
+\[
+b(G_{t+b}-G_t)\le e_t=\sum_{q=1}^{2b-1}(2b-q)(G_{t+q}-G_{t+q-1})\le2b(G_{t+2b}-G_t).
+\]
+Combine this with Lemma~\ref{lem:edges} and $\sum_vk_t(v)=4bG_tK_t$ to obtain~\eqref{eq:ratios}. The ratios
+$t_{j+1}/t_j$ lie in $[1+1/16,1+1/8]$, and $t_{j+2}\ge t_j+2\lfloor t_j/8\rfloor$. Consequently
+\[
+\log\frac{G_{t_J}}{G_{t_0}}\le J\log\max(1,C)+\sum_{j<J}\log(1+K_{t_j})
+\le J\log\max(1,C)+2\log\frac{G_{t_{J+1}}}{G_{t_0}}.
+\]
+A polynomial bound makes the last expression $O(J)$. Conversely a bound of that order on the middle expression
+bounds $G_{t_J}$ exponentially in $J$, hence polynomially in $t_J$, and monotonicity fills the intervening
+scales.
+\end{proof}
+
+\section{Two refinements of the angular count}\label{sec:refine}
+
+The rest of the paper concerns upper bounds. We sharpen two steps of the companion paper: the count of cuts with
+a very small jump, and the count of pairs of connectors whose angle difference detects a scale.
+
+We use the notation and the geometric estimates of \II{Sections~3--8}. For a compact family of shapes put
+$V_m=1+\sup_TP_m(T)$, and write $p_T(n)$ for the complexity of the triangle $T$. All estimates apply as well to
+the fixed systems of triangular charts of~\cite{partII}. We write $X\ll Y$ when $X\le CY$ with a constant $C$
+that may depend on the family and its pairing data, and $X\asymp Y$ when $X\ll Y\ll X$.
+Fix a horizon $n$. A \emph{cut} is the direction of a diagonal. When the cut $AQ$ of order $m$ is inserted in its
+starting sector, an adjacent earlier interior cut $AP$ of order $p$ defines a \emph{jump} $j=m-p$, and the chord
+$QP$ is the \emph{connector}. Let $\cH_r$ consist of the cuts having a jump below $r$ in either orientation, and
+$H_r=\#\cH_r$. Write $D_n$ for one plus the number of occupied dyadic bins of positive angular differences within
+the individual lists of $E_n$, taking the union of the bins over the lists of a single system.
+
+\begin{proposition}\label{prop:small}
+For integers $1<r<n/2$,
+\[
+H_r\ll V_{2r}+n^2D_n\sum_{\substack{a<r\\ a\ \mathrm{dyadic}}}\frac{V_{\min(2a,r)}}{a},
+\]
+where all dyadic indices in sums here are positive integers.
+\end{proposition}
+
+\begin{proof}
+Discard the orders through $2r$. Orient each remaining exceptional cut at a jump $j<r$. For $a\le j<2a$, the
+connector $QP$ of \II{Lemma~4} is a side or has order below $j$, hence has $O(V_{\min(2a,r)})$ possible labelled
+directions. The angle $\chi=\angle PQA$ from it to the reversed ray belongs to the bins counted by $D_n$. Apply
+\II{Lemma~8} with its upper cutoff $B=r$ and its lower threshold equal to one, so that neither member is deleted.
+For a fixed connector and bin this costs $O(n^2/a)$. Reversal changes the count by at most a factor two.
+\end{proof}
+
+For $1\le r<B<n/2$ put $R=n/r$, $W=n/B$, $L=\log n$ and
+\[
+S_B=V_{2B}+\sum_{\substack{a\le B\\ a\ \mathrm{dyadic}}}(n/a)V_{2a}.
+\]
+Consider the cuts of order $m>2B$ with a jump below $B$ in each orientation. Choose one such pair $AP$, $QC$ at
+the two ends of $AQ$, preferring $P,C$ on the same side of $AQ$, as in \II{Lemma~13}. This choice is made once,
+before any deletion. Discard the triples with a member in $\cH_r$, and call the others \emph{surviving}. Let
+\[
+\chi=\angle PQA,\qquad\eta=\angle CAQ,\qquad\psi=\angle CQA.
+\]
+Call a surviving pair \emph{detecting} if the points $P,C$ are on the same side, or on opposite sides with
+$\chi/\eta\notin[1/2,2]$.
+
+\begin{proposition}\label{prop:detecting}
+The number of detecting pairs is
+\[
+O\bigl(R\log(2R)\log(2nV_B)\,S_B\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Use the real lifts of the negative direction of $QP$ and of the direction of $AC$ about $AQ$, as in
+\II{Lemma~13}. Their distance $z$ is $\chi+\eta$ on the same side and $|\chi-\eta|$ on opposite sides, so
+$z\asymp\max(\chi,\eta)$. Join the two labelled connectors by an edge, splitting each vertex according to the
+dyadic group of the jump at its own end. In a group $a\le j<2a$ there are $O(V_{2a})$ possible vertices, also
+bounded by $O(V_B)$ since $j<B$.
+
+Fix $QP$ and $u\le z<2u$. If $\chi\ge cu/R$ for a sufficiently small fixed $c>0$, split the range
+$cu/R\le\chi\ll u$ into $O(\log(2R))$ bins. Then \II{Lemma~8} gives $O((Rn/a)\log(2R))$ incidences. Otherwise
+$\eta\gg u$, so by \II{(1)} the actual insertion gap $\psi$ toward $QC$ is at least $c_1u/R$. All the reversed
+rays in this latter case lie within $cu/R$ of $QP$. Choose $2c<c_1$. Separate the two choices of side toward
+$QC$. On either side, in order toward the exclusion, the orders increase by at least $r$, as in \II{Lemma~6}.
+Thus there are $O(R)$ rays, and the choice of one triple for each cut gives the same bound on incidences.
+Reversal proves the symmetric estimate at $AC$.
+
+As in \II{Lemma~12}, split by the sign of the linear part of the development. The lifts differ by an integer
+combination of a fixed list of angles with coefficients $O(n)$. There are $O(V_B\log(2n))$ vertices. Applying
+\II{Lemma~9} to the degree bounds just proved gives the assertion.
+\end{proof}
+
+Proposition~\ref{prop:detecting} reduces the dependence on $R$ in one contribution, at the cost of the weighted
+sum $S_B$. One can take the minimum with the estimate $O(R^2L^2V_B)$ of \II{Lemma~13}. The pairs on opposite
+sides with comparable angles still cost $O(WRN_n)$ in \II{Lemma~13}, where $N_n$ counts the occupied distance
+bins relative to the endpoints of the gaps of $E_B$. No improvement of that contribution is assumed in the next
+section.
+
+\section{An endpoint estimate}\label{sec:endpoint}
+
+The two propositions give a recurrence for $V_n$ with three cutoffs $s<r<B$. Optimizing the cutoffs yields the
+constant $4\sqrt d/3$ and a second-order term.
+
+Assume $D_n\ll n^d(\log n)^A$ uniformly, for fixed $d>0$ and $A\ge0$. For compact families of triangles,
+\II{Lemma~7} allows $d=2$ and $A=1$. No lower bound on an individual angle is required.
+
+\begin{theorem}\label{thm:endpoint}
+Write $L=\log n$ and $\ell=\log L$. For a fixed sufficiently large $c$, uniformly for all sufficiently large $n$,
+\begin{equation}\label{eq:endpoint}
+\log\Bigl(2+\sup_T\bigl(P_n(T)+p_T(n)\bigr)\Bigr)\le\frac{4\sqrt d}{3}\cdot\frac{L^{3/2}}{\sqrt{\ell-\log\ell-c}}+O(1).
+\end{equation}
+In particular the factor multiplying $(4\sqrt d/3)L^{3/2}/\sqrt\ell$ on the right is
+$1+(\log\ell)/(2\ell)+O(1/\ell)$.
+\end{theorem}
+
+\begin{proof}
+We write the recurrence out, to show where the geometric results of~\cite{partII} enter. For $1\le s<r<B<n/2$
+with $2s<r$, Proposition~\ref{prop:small} at $s$ and the last packing argument of \II{Section~8} at threshold $s$
+give
+\[
+H_r\ll n^{d+2}L^AV_s+(n/s)^3n^dL^AV_r.
+\]
+Here the cuts outside $\cH_s$ at a jump below $r$ cost $O((n/s)^3)$ for each connector and bin, by
+\II{Lemmas~5--6}. The term $V_{2s}$ is absorbed by the second summand. At $s=1$ the discarded set is empty.
+
+The preliminary bound $\log(2nV_n)\ll L^2$ follows as in~\cite{partII}, by taking the upper cutoff
+$\lfloor n/4\rfloor$ in \II{Lemma~10} and using the crude packing bound $O(n^3D_nV_{\lfloor n/4\rfloor})$ at
+threshold one. Iterating \II{Lemma~11} with \II{Lemma~12} then gives $N_n\ll e^{CW}R(H_r+L^3S_B)$.
+Proposition~\ref{prop:detecting} bounds the detecting pairs by $O(RL^3S_B)$. Adding the discarded and the
+comparable pairs of \II{Lemma~13}, and applying \II{(4)}, gives for fixed $C,C'>0$
+\begin{equation}\label{eq:rec}
+V_n\le e^{CW}L^{C'}R^2\Bigl(n^{d+2}V_s+(n/s)^3n^dV_r+S_B\Bigr).
+\end{equation}
+Here powers of $W$ are absorbed by increasing $C$. Using \II{(5)} directly, with the exponent $d+3$ in place of
+$d+2$, gives the same endpoint below.
+
+Put $M=\ell-\log\ell-c$, $D=2\sqrt d$, $T=\sqrt{L/M}$ and
+\[
+F(L)=\frac{2D}{3}\cdot\frac{L^{3/2}}{\sqrt M}.
+\]
+For $L$ large,
+\[
+F'(L)=DT\Bigl(1-\frac{1-1/\ell}{3M}\Bigr),\qquad F''(y)=O(T/L)\quad\text{if }0\le L-y=O(\sqrt{LM}).
+\]
+Choose the three integer cutoffs by
+\begin{gather*}
+B=\lfloor n/T\rfloor,\qquad
+r=\Bigl\lfloor n\exp\Bigl[-\frac D4\sqrt{LM}\,(1+1/M)\Bigr]\Bigr\rfloor,\\
+s=\Bigl\lfloor n\exp\Bigl[-\frac{d+4}{D}\sqrt{LM}\Bigr]\Bigr\rfloor.
+\end{gather*}
+Then $2s<r<B<n/2$ eventually. Set $F_*(x)=\exp(F(\log x))$ at large $x$, and extend $F_*$ below a fixed cutoff by
+a positive constant times $x^2$, so that $F_*(x)/x^2$ is nondecreasing. Induct on $V_n\le C_0F_*(n)$, increasing
+$C_0$ for bounded orders. The induction hypothesis gives
+\[
+S_B\le C_0F_*(2B)\Bigl(1+\sum_{a\le B\ \mathrm{dyadic}}(n/a)(a/B)^2\Bigr)\ll C_0WF_*(2B).
+\]
+
+We compare the three terms of~\eqref{eq:rec} with $C_0F_*(n)$. For the first, $F(L)-F(\log s)=(d+4+o(1))L$,
+which dominates $(d+2)L$ and the remaining losses of size $O(\sqrt{LM})$. For the second, Taylor expansion gives
+\[
+F(L)-F(\log r)=dL\Bigl(1+\frac{2/3+o(1)}{M}\Bigr).
+\]
+The quadratic remainder is $O(\sqrt{LM})=o(L/M)$, as are the losses in excess of $dL$. For the last term,
+$W=T+o(1)$ and $\log(n/(2B))=M/2+c/2-\log2+o(1)$. Consequently
+\begin{align*}
+F(L)-F(\log(2B))&=DT\bigl(M/2+c/2-\log2-1/6+o(1)\bigr),\\
+2\log R&=DT(M/2+1/2)+o(1).
+\end{align*}
+Choose $c$ with $D(c/2-\log2-2/3)>C$. After paying $CW+2\log R$ a positive multiple of $T$ remains, absorbing all
+further $O(\ell)$ losses. Each of the three ratios tends to zero, which proves the induction. Finally
+$p_T(n)\le n(3+P_n(T))$ in a triangle, with $3$ replaced by three times the number of charts for a general
+system. Increasing $c$ by a fixed positive amount gains order $T^3$ in $F(L)$, which dominates $L$. This
+gives~\eqref{eq:endpoint}.
+\end{proof}
+
+\begin{corollary}[A restricted balance]\label{cor:restricted}
+Suppose that the surviving comparable opposite-side contribution to the count in \II{Lemma~13} is
+$O(RL^{C''}(H_r+S_B))$ for some fixed $C''$, at the cutoffs of the proof below, uniformly at all large orders.
+Then~\eqref{eq:endpoint} holds with the coefficient $2\sqrt{2d}/3$.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:detecting} and \II{(4)}, the factor $R^2$ in~\eqref{eq:rec} can then be replaced by $R$,
+increasing the logarithmic power if necessary. Set $D=\sqrt{2d}$ and replace $D/4$ in the definition of $r$ by
+$d/D=D/2$. The two small-cutoff estimates stay unchanged. The last comparison now pays
+$\log R=DT(M/2+1/2)+o(1)$, so the same choice of slack closes the induction.
+\end{proof}
+
+The hypothesis of Corollary~\ref{cor:restricted} is an additional counting problem. The right isosceles example
+in \II{Section~12} exhibits comparable pairs that survive the deletion. The general bound~\eqref{eq:endpoint}
+still grows faster than every fixed multiple of $\log n$. The missing estimate for polynomial growth is the scale
+average in Theorem~\ref{thm:grid}.
+
+\section{The cost of almost parallel connectors}\label{sec:parallel}
+
+The smaller constant of Corollary~\ref{cor:restricted} requires a count only of extremely close directions. The
+ratio of the two angles $\chi$ and $\eta$ may approach one faster than every power of the order before this count
+becomes necessary.
+
+Keep the notation of Section~\ref{sec:refine}. For each surviving triple $AP$, $AQ$, $QC$, the angle $\chi$ is
+the angle at $Q$ between $QP$ and $QA$, and $\eta$ is the angle at $A$ between $AC$ and $AQ$. In the common
+development, $z$ is the distance between the lifted directions of $PQ$ and $AC$ about $AQ$. Thus $z=\chi+\eta$ if
+$P,C$ are on the same side and $z=|\chi-\eta|$ otherwise. Set $U=\max(\chi,\eta)$. All constants are uniform on a
+fixed compact family of nondegenerate shapes.
+
+\begin{proposition}\label{prop:H}
+For every real $H\ge1$, the number of surviving triples with $z\ge e^{-H}U$ is
+\[
+O\bigl(RL^2(H+\log(2R))S_B\bigr).
+\]
+The implied constant is independent of $H$.
+\end{proposition}
+
+\begin{proof}
+Use the bipartite multigraph of Proposition~\ref{prop:detecting}. The vertices are labelled connectors, split by
+the dyadic interval $[a,2a)$ of the jump at the corresponding end. Subdivide by the sign of the linear holonomy.
+On either graph the edge length is $|x_v-x_w+h\cdot\omega|$, with integral coefficients $h$ of size $O(n)$ in
+fixed dimension. This follows by composing the angle maps of the successive reflections and adding an integral
+multiple of $\pi$ for the lifts.
+
+Fix the vertex $QP$ and a length bin $u\le z<2u$. Then
+\[
+u/2\le U\le2e^Hu.
+\]
+If $\chi\ge cu/R$ for a small fixed $c>0$, its possible values occupy $O(H+\log(2R))$ dyadic bins. The two-ended
+packing estimate \II{Lemma~8} gives $O(Rn/a)$ occurrences in each. Here the selected jump lies in $[a,2a)$ and
+both $AQ$ and $AP$ survive deletion, as required by that lemma.
+
+If $\chi<cu/R$, then $\eta\ge u/2$. The sine rule at the other end gives an actual insertion gap toward $QC$ of
+width at least $c_1u/R$, since the jump there is at least $r$. All reversed directions in this case lie in an
+interval of length $2cu/R$ about $QP$. Choose $2c<c_1$ and split by the side of the gap. In order toward that
+side the orders must increase, since each direction excludes competitors of no greater order over the entire
+remaining interval. Moreover the earlier neighbor of the next direction, toward its predecessor, has order at
+least that of the predecessor, by this same exclusion. Survival gives an increase of at least $r$. There are
+$O(R)$ directions, each used just once. Reversal supplies the identical estimate at $AC$.
+
+There are $O(V_{2a})$ possible vertices in group $a$ on each side. Then \II{Lemma~9} sums the bounds for degrees
+within a bin at the cost of $O(\log(2nV_B))=O(L^2)$, using the preliminary bound in the proof of
+Theorem~\ref{thm:endpoint}. The stated bound follows by summation.
+\end{proof}
+
+\begin{corollary}\label{cor:close}
+Assume the bin bound $D_n\ll n^dL^A$ of Section~\ref{sec:endpoint} with $d>0$. Write $\ell=\log L$,
+$M=\ell-\log\ell-c_0$, $D=\sqrt{2d}$ and $T_0=\sqrt{L/M}$. Take
+\[
+B=\lfloor n/T_0\rfloor,\qquad r=\Bigl\lfloor n\exp\bigl(-(D/2)\sqrt{LM}\,(1+1/M)\bigr)\Bigr\rfloor.
+\]
+Suppose that for some fixed $q>0$ the number of surviving opposite-side triples satisfying
+\[
+|\chi-\eta|<\exp(-L^q)\max(\chi,\eta)
+\]
+is $O(RL^{C_1}(H_r+S_B))$ at these cutoffs for all sufficiently large $n$, uniformly over shapes. Here
+$H_r=\#\cH_r$ and $C_1$ is fixed. For all sufficiently large fixed $c_0$ for which this hypothesis holds,
+\[
+\log\Bigl(2+\sup_T\bigl(P_n(T)+p_T(n)\bigr)\Bigr)\le\frac{2\sqrt{2d}}{3}\cdot
+\frac{L^{3/2}}{\sqrt{\ell-\log\ell-c_0}}+O(1).
+\]
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:H} with $H=L^q$. The deleted triples cost $O(RH_r)$ by the attachment count after
+\II{Lemma~8}. For any $1\le s<r/2$, the bound for $H_r$ at the start of the proof of Theorem~\ref{thm:endpoint}
+and the interval iteration \II{(4)} now yield
+\[
+V_n\le e^{CW}L^{C_2}R\Bigl(n^{d+2}V_s+(n/s)^3n^dV_r+S_B\Bigr).
+\]
+The exponent $C_2$ absorbs the fixed powers of $L$. Set
+\[
+s=\bigl\lfloor n\exp\bigl(-(d+4)\sqrt{LM}/D\bigr)\bigr\rfloor,\qquad F(L)=\frac{2DL^{3/2}}{3\sqrt M}.
+\]
+In the induction with majorant $C_3e^{F(\log n)}$, extend its factor $e^{F(\log x)}$ below a fixed large
+threshold by a constant times $x^2$, continuously. The quotient by $x^2$ is then nondecreasing. This bounds the
+weighted sum by $O(C_3We^{F(\log(2B))})$. Differentiating $F$ gives
+\begin{align*}
+F(L)-F(\log s)&=(d+4+o(1))L,\\
+F(L)-F(\log r)&=dL\bigl(1+(2/3+o(1))/M\bigr),\\
+F(L)-F(\log(2B))-\log R&=DT_0\bigl(c_0/2-\log2-2/3+o(1)\bigr).
+\end{align*}
+For the first two differences the second-order error is $O(\sqrt{LM})=o(L/M)$. For the third, use
+$\log(n/(2B))=M/2+c_0/2-\log2+o(1)$. Taking $D(c_0/2-\log2-2/3)>C$ leaves a positive multiple of $T_0$ after all
+three comparisons. To include the factor $n$ in the language estimate without changing the cutoff hypothesis, run
+the induction with majorant $C_3e^{F(\log n)}/n$ instead. The weighted-sum argument still applies, since the new
+factor divided by $x^2$ is eventually increasing, with an adjusted extension. The extra costs are
+$O(\sqrt{LM})$ in the first two comparisons and $O(\ell)$ in the third. Thus the induction closes, and
+$p_T(n)\le n(3+P_n(T))$ gives the bound.
+\end{proof}
+
+For example, $q=2$ places all pairs with relative separation at least $n^{-C}$, for any fixed $C$, in the proved
+estimate for all large $n$. Exact parallelism still occurs in the right isosceles example of
+\II{Section~12}. The remaining issue is its multiplicity, together with that of the exceptionally close pairs.
+Even the conditional upper bound of Corollary~\ref{cor:close} is superpolynomial. Polynomial growth requires a
+separate argument.
+
+\section{Open problems}\label{sec:open}
+
+Polynomial growth of $p(n)$ for every triangle remains open. The results above isolate three questions.
+
+\subsection*{1. The scale average}
+Is
+\[
+\sup_{J\ge1}\frac1J\sum_{j=0}^{J-1}\log(1+K_{t_j})<\infty
+\]
+for every triangle? By Theorem~\ref{thm:grid} this is the polynomial question itself. The proof of the theorem
+stops at~\eqref{eq:ratios}: it converts the growth of $G_t$ into the average grid size and back, using only that
+two segments cross at most once. It gives a bound on $K_t$ only where the growth of $G_t$ is already known.
+
+\subsection*{2. Bounded average grids}
+Is $K_t$ bounded in $t$, or equivalently is $G_{t+b}\ll G_t$ for every large $t$? This is stronger than the
+first question, since Theorem~\ref{thm:grid} permits the doubling estimate to fail at some scales. A grid of
+size $h$ consists of $h$ left and $h$ right indexed gaps on a single central word of length $l\ge3t/4$, with
+every left gap joined to every right gap by a diagonal. Nothing in Section~\ref{sec:grid} limits $h$, and repeated or periodic words are not excluded, so a
+bound has to come from the geometry of such configurations in the given triangle.
+
+\subsection*{3. Exceptionally close connectors on opposite sides}
+Does the hypothesis of Corollary~\ref{cor:close} hold for some fixed $q>0$? Proposition~\ref{prop:H} counts the
+triples with $z\ge e^{-H}U$ at a cost linear in $H$: for a fixed bin of $z$ the angle $\chi$ can lie in
+$O(H+\log(2R))$ dyadic bins, and each of them costs one use of \II{Lemma~8}. The proposition says nothing when
+$|\chi-\eta|$ is smaller than $\exp(-L^q)\max(\chi,\eta)$ for every $q$, and exactly parallel connectors do occur
+in the right isosceles triangle. For those triples the only
+available bound is the term $O(WRN_n)$ of \II{Lemma~13}, which carries the extra factor $R$. A positive answer
+would give the constant $2\sqrt{2d}/3$ in~\eqref{eq:endpoint}. It would not give a polynomial bound.
+
+\section*{Code and data availability}
+{\raggedright No computer code is used in the proofs. The source files and the compiled paper are at
+\texttt{https://github.com/yspennstate/\allowbreak crossing-grids-and-the-growth-of-billiard-words}.\par}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the calculations and the objections raised in the
+audits, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research of Y.~Shmalo presented in this paper was supported by the European Research Council (ERC) under the
+European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also
+supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of
+Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and
+ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part
+by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+Yitzchak Shmalo holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus
+Capital. These entities are included in the funding declaration above. Joshua Paik declares no competing interests.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. Joshua Paik
+proposed the polynomial complexity problem for triangular billiards and supplied the calculations on Scheglov's
+counting argument. Results known before this work are cited where they are used. The relation between the
+language and the generalized diagonals is due to Cassaigne, Hubert and Troubetzkoy~\cite{CHT}. The weakly
+exponential bound for almost every triangle is due to Scheglov~\cite{Sch}, and further families and explicit
+examples are due to Mamsurova~\cite{Mam}. Polynomial growth exponents along subsequences for a topologically
+typical set of triangles are due to Krueger, Nogueira and Troubetzkoy~\cite{KNT}. The bound for intersection
+graphs with no complete bipartite subgraph $K_{h,h}$ is due to Fox and Pach~\cite{FP}. The grid criterion of
+Theorem~\ref{thm:grid}, Propositions~\ref{prop:small}, \ref{prop:detecting} and~\ref{prop:H}, the bound of
+Theorem~\ref{thm:endpoint} and its conditional forms in Corollaries~\ref{cor:restricted} and~\ref{cor:close},
+and their proofs are new; they rest on the companion paper~\cite{partII}. OpenAI Codex agents, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}, developed
+the arguments and wrote the earlier drafts of the paper. An independent Codex review checked four key steps of
+the two papers: the crossing grid argument of Section~\ref{sec:grid}, and three steps of~\cite{partII}, namely
+the language identity, the angular determinant with the count of occupied bins, and an interval estimate. Claude
+(Anthropic, Fable) rewrote the exposition. No proof assistant was used. The authors directed and authorized the release of this paper, stand
+behind every mathematical claim, citation and any remaining error, and assume full scholarly responsibility.
+
+\begin{thebibliography}{MB2}
+\bibitem[CHT]{CHT} J.~Cassaigne, P.~Hubert and S.~Troubetzkoy, \emph{Complexity and growth for polygonal
+billiards}, Ann. Inst. Fourier (Grenoble) 52 (2002), 835--847.
+\url{https://www.numdam.org/articles/10.5802/aif.1903/}
+\bibitem[FP]{FP} J.~Fox and J.~Pach, \emph{A separator theorem for string graphs and its applications}, Combin.
+Probab. Comput. 19 (2010), 371--390. Theorem~1.5 is cited from the authors' version,
+\url{https://math.nyu.edu/~pach/publications/PachSharirConjecture020409.pdf}, page~3.
+\bibitem[KNT]{KNT} T.~Krueger, A.~Nogueira and S.~Troubetzkoy, \emph{On the complexity of polygonal billiards},
+arXiv:2312.04133.
+\bibitem[Mam]{Mam} I.~Mamsurova, \emph{Explicit families and distribution of triangular billiards of weakly
+exponential growth}, arXiv:2606.08358.
+\bibitem[PS]{partII} J.~Paik and Y.~Shmalo, \emph{Counting trajectories in triangular billiards by angular
+scales}, 2026. \url{https://github.com/yspennstate/counting-trajectories-in-triangular-billiards-by-angular-scales}.
+\bibitem[Sch]{Sch} D.~Scheglov, \emph{Complexity growth of a typical triangular billiard is weakly exponential},
+J. Anal. Math. 142 (2020). \url{https://doi.org/10.1007/s11854-020-0134-3}. Preprint arXiv:1208.4679.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\end{document}
